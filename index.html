@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI Kit — Sistema de Control de Rescates y Adopciones Animales</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Encabezado principal del Design System -->
+  <header class="page-header">
+    <div class="container">
+      <h1>Design System &amp; UI Kit — Rescate Animal</h1>
+      <p>
+        Biblioteca de componentes visuales reutilizables en CSS3 puro para el sistema
+        de control de rescates y adopciones animales.
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. Paleta de Colores Corporativa -->
+    <section class="section-block" aria-labelledby="title-colors">
+      <h2 id="title-colors" class="section-title">1. Paleta de Colores (:root)</h2>
+      <p class="section-desc">
+        Variables CSS globales definidas en <code>:root</code> para mantener consistencia visual y contraste accesible.
+      </p>
+
+      <div class="swatch-grid">
+        <div class="swatch">
+          <div class="swatch__color swatch__color--primary"></div>
+          <div class="swatch__info">
+            <strong>Primario</strong>
+            <code>--color-primary (#1b6b5a)</code>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color swatch__color--secondary"></div>
+          <div class="swatch__info">
+            <strong>Secundario</strong>
+            <code>--color-secondary (#3b5998)</code>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color swatch__color--success"></div>
+          <div class="swatch__info">
+            <strong>Éxito</strong>
+            <code>--color-success (#2e7d32)</code>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color swatch__color--warning"></div>
+          <div class="swatch__info">
+            <strong>Advertencia</strong>
+            <code>--color-warning (#ef6c00)</code>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color swatch__color--danger"></div>
+          <div class="swatch__info">
+            <strong>Error / Peligro</strong>
+            <code>--color-danger (#c62828)</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Botones -->
+    <section class="section-block" aria-labelledby="title-buttons">
+      <h2 id="title-buttons" class="section-title">2. Botones (.btn)</h2>
+      <p class="section-desc">
+        Variantes primaria, secundaria y de peligro con estados interactivos <code>:hover</code> y <code>:focus</code>.
+      </p>
+
+      <div class="btn-group">
+        <button type="button" class="btn btn--primary">Registrar Rescate</button>
+        <button type="button" class="btn btn--secondary">Ver Historial</button>
+        <button type="button" class="btn btn--danger">Eliminar Caso</button>
+        <button type="button" class="btn btn--primary" disabled>Deshabilitado</button>
+      </div>
+    </section>
+
+    <!-- 3. Formularios -->
+    <section class="section-block" aria-labelledby="title-forms">
+      <h2 id="title-forms" class="section-title">3. Formularios (input y select)</h2>
+      <p class="section-desc">
+        Campos de texto y listas desplegables con bordes, espaciado interno y sombreado al recibir foco.
+      </p>
+
+      <form class="form-grid" action="#" method="post">
+        <div class="form-group">
+          <label for="animal-name" class="form-label">Nombre del animal</label>
+          <input
+            type="text"
+            id="animal-name"
+            name="animal_name"
+            class="form-control"
+            placeholder="Ej. Luna, Toby, Michi"
+            required
+          >
+          <span class="form-help">Ingrese un identificador o nombre provisional.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="rescue-zone" class="form-label">Zona de rescate</label>
+          <input
+            type="text"
+            id="rescue-zone"
+            name="rescue_zone"
+            class="form-control"
+            placeholder="Ej. Av. Reales Tamarindos"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="urgency-level" class="form-label">Nivel de urgencia</label>
+          <select id="urgency-level" name="urgency_level" class="form-control">
+            <option value="">Seleccione una opción...</option>
+            <option value="alta">Alta — Atención veterinaria inmediata</option>
+            <option value="media">Media — Evaluación en 24 horas</option>
+            <option value="baja">Baja — Resguardo temporal estable</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="species" class="form-label">Especie</label>
+          <select id="species" name="species" class="form-control">
+            <option value="canino">Canino</option>
+            <option value="felino">Felino</option>
+            <option value="otro">Otro</option>
+          </select>
+        </div>
+      </form>
+    </section>
+
+    <!-- 4. Alertas / Badges -->
+    <section class="section-block" aria-labelledby="title-badges">
+      <h2 id="title-badges" class="section-title">4. Alertas y Etiquetas (.badge)</h2>
+      <p class="section-desc">
+        Indicadores visuales de urgencia del caso (Alta, Media, Baja) y estado de adopción.
+      </p>
+
+      <div class="badge-group">
+        <span class="badge badge--high">Urgencia Alta</span>
+        <span class="badge badge--medium">Urgencia Media</span>
+        <span class="badge badge--low">Urgencia Baja</span>
+        <span class="badge badge--info">En Revisión</span>
+        <span class="badge badge--success">Adoptado</span>
+      </div>
+    </section>
+
+    <!-- 5. Tarjetas (Cards) -->
+    <section class="section-block" aria-labelledby="title-cards">
+      <h2 id="title-cards" class="section-title">5. Tarjetas de Animales (.card)</h2>
+      <p class="section-desc">
+        Contenedores estilizados con <code>box-shadow</code> y bordes redondeados para mostrar fichas de rescate y adopción.
+      </p>
+
+      <div class="cards-grid">
+        <article class="card">
+          <header class="card__header">
+            <h3 class="card__title">Max (Canino)</h3>
+            <span class="badge badge--high">Urgencia Alta</span>
+          </header>
+          <div class="card__body">
+            <p class="card__meta">Caso #R-104 · Sector Centro · Edad aprox.: 2 años</p>
+            <p class="card__text">
+              Rescatado con lesión en pata delantera derecha. Requiere curación y control veterinario inmediato.
+            </p>
+          </div>
+          <footer class="card__footer">
+            <button type="button" class="btn btn--primary">Atender Caso</button>
+            <button type="button" class="btn btn--secondary">Detalles</button>
+          </footer>
+        </article>
+
+        <article class="card">
+          <header class="card__header">
+            <h3 class="card__title">Nala (Felino)</h3>
+            <span class="badge badge--medium">Urgencia Media</span>
+          </header>
+          <div class="card__body">
+            <p class="card__meta">Caso #R-108 · Parque Las Vegas · Edad aprox.: 8 meses</p>
+            <p class="card__text">
+              Encontrada en buen estado general, pendiente de desparasitación y esquema básico de vacunas.
+            </p>
+          </div>
+          <footer class="card__footer">
+            <button type="button" class="btn btn--primary">Iniciar Adopción</button>
+            <button type="button" class="btn btn--secondary">Detalles</button>
+          </footer>
+        </article>
+
+        <article class="card">
+          <header class="card__header">
+            <h3 class="card__title">Toby (Canino)</h3>
+            <span class="badge badge--low">Urgencia Baja</span>
+          </header>
+          <div class="card__body">
+            <p class="card__meta">Caso #R-112 · Ciudadela Universitaria · Edad aprox.: 4 años</p>
+            <p class="card__text">
+              Esterilizado, vacunado y con carácter dócil. Listo para integrarse a un hogar definitivo.
+            </p>
+          </div>
+          <footer class="card__footer">
+            <button type="button" class="btn btn--primary">Postular Adopción</button>
+            <button type="button" class="btn btn--danger">Cerrar Ficha</button>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>
