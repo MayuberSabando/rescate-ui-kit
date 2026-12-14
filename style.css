@@ -1,0 +1,385 @@
+/* ==========================================================================
+   Design System / UI Kit - Sistema de Control de Rescates y Adopciones Animales
+   Descripción: Biblioteca de componentes reutilizables en CSS3 puro.
+   ========================================================================== */
+
+/* 1. CONFIGURACIÓN DEL DESIGN SYSTEM (:root, Reset y Tipografía Base) */
+:root {
+  /* Paleta de colores corporativa */
+  --color-primary: #1b6b5a;
+  --color-primary-hover: #145245;
+  --color-primary-light: #e6f2ef;
+
+  --color-secondary: #3b5998;
+  --color-secondary-hover: #2d4373;
+  --color-secondary-light: #ebeff7;
+
+  /* Colores semánticos */
+  --color-success: #2e7d32;
+  --color-success-bg: #e8f5e9;
+
+  --color-danger: #c62828;
+  --color-danger-hover: #a11f1f;
+  --color-danger-bg: #fdecea;
+
+  --color-warning: #ef6c00;
+  --color-warning-bg: #fff3e0;
+
+  /* Neutrales y superficies */
+  --color-bg: #f5f7f8;
+  --color-surface: #ffffff;
+  --color-text: #1f2933;
+  --color-text-muted: #52606d;
+  --color-border: #cbd2d9;
+
+  /* Tipografía base */
+  --font-family-base: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  --font-size-base: 16px;
+  --line-height-base: 1.5;
+
+  /* Espaciado, bordes y sombras */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.08);
+  --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.12);
+  --shadow-focus: 0 0 0 3px rgba(27, 107, 90, 0.25);
+  --shadow-focus-danger: 0 0 0 3px rgba(198, 40, 40, 0.25);
+
+  --transition-fast: 0.2s ease-in-out;
+}
+
+/* Regla general box-sizing: border-box */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: var(--font-size-base);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family-base);
+  line-height: var(--line-height-base);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem;
+}
+
+.page-header {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  padding: 2rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.page-header h1 {
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+}
+
+.page-header p {
+  margin: 0;
+  opacity: 0.92;
+  max-width: 65ch;
+}
+
+.section-block {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.section-title {
+  margin: 0 0 0.35rem;
+  font-size: 1.25rem;
+  color: var(--color-primary);
+}
+
+.section-desc {
+  margin: 0 0 1.25rem;
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+/* 2. MUESTRARIO DE PALETA DE COLORES */
+.swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.85rem;
+}
+
+.swatch {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background-color: var(--color-surface);
+}
+
+.swatch__color { height: 54px; }
+.swatch__color--primary { background-color: var(--color-primary); }
+.swatch__color--secondary { background-color: var(--color-secondary); }
+.swatch__color--success { background-color: var(--color-success); }
+.swatch__color--warning { background-color: var(--color-warning); }
+.swatch__color--danger { background-color: var(--color-danger); }
+
+.swatch__info {
+  padding: 0.6rem 0.75rem;
+  font-size: 0.85rem;
+}
+
+.swatch__info strong { display: block; }
+.swatch__info code {
+  color: var(--color-text-muted);
+  font-size: 0.78rem;
+}
+
+/* 3. COMPONENTE: BOTONES (.btn) */
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.65rem 1.25rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color var(--transition-fast),
+              border-color var(--transition-fast),
+              box-shadow var(--transition-fast),
+              transform var(--transition-fast);
+}
+
+.btn:active { transform: translateY(1px); }
+
+.btn--primary {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+.btn--primary:hover { background-color: var(--color-primary-hover); }
+.btn--primary:focus,
+.btn--primary:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+
+.btn--secondary {
+  background-color: var(--color-secondary-light);
+  color: var(--color-secondary);
+  border-color: var(--color-secondary);
+}
+.btn--secondary:hover {
+  background-color: var(--color-secondary);
+  color: #ffffff;
+}
+.btn--secondary:focus,
+.btn--secondary:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59, 89, 152, 0.25);
+}
+
+.btn--danger {
+  background-color: var(--color-danger);
+  color: #ffffff;
+}
+.btn--danger:hover { background-color: var(--color-danger-hover); }
+.btn--danger:focus,
+.btn--danger:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus-danger);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* 4. COMPONENTE: FORMULARIOS (input y select) */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.form-control {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.form-control::placeholder { color: #829ab1; }
+.form-control:hover { border-color: #9aa5b1; }
+.form-control:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-focus);
+}
+
+select.form-control { cursor: pointer; }
+
+.form-help {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+/* 5. COMPONENTE: ALERTAS / BADGES (.badge) */
+.badge-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.7rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+}
+
+.badge--high {
+  background-color: var(--color-danger-bg);
+  color: var(--color-danger);
+  border-color: rgba(198, 40, 40, 0.3);
+}
+
+.badge--medium {
+  background-color: var(--color-warning-bg);
+  color: #b84a00;
+  border-color: rgba(239, 108, 0, 0.35);
+}
+
+.badge--low,
+.badge--success {
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+  border-color: rgba(46, 125, 50, 0.3);
+}
+
+.badge--info {
+  background-color: var(--color-secondary-light);
+  color: var(--color-secondary);
+  border-color: rgba(59, 89, 152, 0.3);
+}
+
+/* 6. COMPONENTE: TARJETAS DE ANIMALES (.card) */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 1.25rem;
+}
+
+.card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 1.15rem 0.65rem;
+  border-bottom: 1px solid #edf2f7;
+}
+
+.card__title {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--color-text);
+}
+
+.card__body {
+  padding: 0.9rem 1.15rem;
+  flex: 1;
+}
+
+.card__meta {
+  margin: 0 0 0.6rem;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.card__text {
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.card__footer {
+  padding: 0.85rem 1.15rem 1.1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  border-top: 1px solid #edf2f7;
+  background-color: #fafbfc;
+}
+
+/* 7. ADAPTABILIDAD (Responsive Design) */
+@media (max-width: 600px) {
+  .container { padding: 1rem 0.85rem; }
+  .section-block { padding: 1.1rem; }
+  .btn-group .btn,
+  .card__footer .btn { width: 100%; }
+}
